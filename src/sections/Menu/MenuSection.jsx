@@ -9,7 +9,6 @@ import {
   ArrowRight,
   RotateCcw,
   AlertCircle,
-  Loader2,
 } from "lucide-react";
 import sidebarIllustration from "../../assets/images/menu/menu-sidebar.png";
 import menuBg from "../../assets/images/menu/menu-bg.jpg";
@@ -112,24 +111,6 @@ function MenuSection({
     safePage * itemsPerPage
   );
 
-  // Cart Handlers
-  const handleAdd = (id) => {
-    setCartQuantities((prev) => ({ ...prev, [id]: 1 }));
-  };
-  const handleIncrement = (id) => {
-    setCartQuantities((prev) => ({ ...prev, [id]: (prev[id] || 0) + 1 }));
-  };
-  const handleDecrement = (id) => {
-    setCartQuantities((prev) => {
-      const newQty = (prev[id] || 0) - 1;
-      if (newQty <= 0) {
-        const { [id]: _, ...rest } = prev;
-        return rest;
-      }
-      return { ...prev, [id]: newQty };
-    });
-  };
-
   // Filter Handlers
   const handleCategoryChange = (catId) => {
     setActiveCategory(catId);
@@ -159,10 +140,9 @@ function MenuSection({
   };
 
   return (
-    // MODIFIED: Fixed height 100svh with flex-col
     <section
       id="menu-catalog"
-      className="relative flex h-[100svh] w-full flex-col overflow-hidden bg-[#F4DFC4] pt-24 pb-6 lg:pt-28"
+      className="relative w-full overflow-hidden bg-[#F4DFC4] pt-12 pb-28 sm:pt-14 lg:pb-36"
     >
       {/* Background Illustration */}
       <img

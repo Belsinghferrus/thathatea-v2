@@ -1,4 +1,3 @@
-import React from "react";
 import { Search, ChevronDown, Coffee, Cookie, CakeSlice, Croissant, Utensils } from "lucide-react";
 
 // Map category names to icons
@@ -43,6 +42,8 @@ export default function ProductFilters({
 
         {categories.map((cat) => {
           const Icon = getCategoryIcon(cat.name);
+          const idStr = String(cat.id);
+          const isActive = activeCategory === idStr;
           return (
             <button
               key={cat.id}
@@ -66,13 +67,13 @@ export default function ProductFilters({
       {/* Search & Sort */}
       <div className="flex items-center gap-3 shrink-0">
         <div className="relative flex-1 lg:w-64">
-          <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#2C1810]/50" />
+          <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-deep-coffee/50" />
           <input
             type="text"
             placeholder="Search..."
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full rounded-full border border-[#A76024]/20 bg-white/80 py-3 pl-11 pr-4 font-mona text-sm text-[#2C1810] outline-none placeholder:text-[#2C1810]/40 focus:border-[#9C5D28] focus:ring-2 focus:ring-[#9C5D28]/20"
+            className="w-full rounded-full border border-caramel/20 bg-white/80 py-3 pl-11 pr-4 font-mona text-sm text-deep-coffee outline-none placeholder:text-deep-coffee/40 focus:border-[#9C5D28] focus:ring-2 focus:ring-[#9C5D28]/20"
           />
         </div>
 
@@ -80,7 +81,7 @@ export default function ProductFilters({
           <select
             value={sortOption}
             onChange={(e) => onSortChange(e.target.value)}
-            className="appearance-none cursor-pointer rounded-full border border-[#A76024]/20 bg-white/80 py-3 pl-4 pr-10 font-mona text-sm font-medium text-[#2C1810] outline-none focus:border-[#9C5D28] focus:ring-2 focus:ring-[#9C5D28]/20"
+            className="appearance-none cursor-pointer rounded-full border border-caramel/20 bg-white/80 py-3 pl-4 pr-10 font-mona text-sm font-medium text-deep-coffee outline-none focus:border-[#9C5D28] focus:ring-2 focus:ring-[#9C5D28]/20"
           >
             {showPopularSort && <option value="popular">Sort By : Popular</option>}
             <option value="default">Sort By : Default</option>

@@ -90,7 +90,7 @@ function CombosSection({ products }) {
   if (featuredOffers.length === 0) return null;
 
   return (
-    <section className="relative w-full bg-[#3A1E0E] pt-10 pb-12 lg:flex lg:min-h-71.25 lg:items-center lg:py-0">
+    <section className="relative z-20 w-full bg-[#3A1E0E] pt-10 pb-12 lg:flex lg:min-h-71.25 lg:items-center lg:py-0">
       <div className="relative mx-auto flex w-full max-w-360 flex-col items-center gap-6 px-6 lg:block lg:px-16">
         {/* Overlapping Thatha Tea Mascot on Left (Flush to Bottom, Head Overlapping Top) */}
         <div className="relative -mt-20 w-60 shrink-0 sm:w-72 lg:absolute lg:bottom-0 lg:left-12 lg:mt-0 lg:w-86.25 xl:left-16 xl:w-93.75">
