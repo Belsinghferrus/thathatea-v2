@@ -14,6 +14,9 @@ export const ROUTES = {
     CHECKOUT: "/checkout",
     ORDERS: "/orders",
     ORDER_DETAILS: "/orders/:orderId",
+    PRIVACY_POLICY: "/privacy-policy",
+    TERMS_AND_CONDITIONS: "/terms-and-condition",
+    REFUND_POLICY: "/refund-policy",
   };
   
   export const NAV_LINKS = [

@@ -184,9 +184,9 @@ function Footer() {
                         © 2026 Thatha Tea. All rights reserved.
                     </p>
                     <div className="flex gap-6">
-                        <a href="/privacy" className="font-mona text-[11px] text-soft-ivory hover:text-soft-ivory sm:text-xs">Privacy Policy</a>
-                        <a href="/refund" className="font-mona text-[11px] text-soft-ivory hover:text-soft-ivory sm:text-xs">Refund Policy</a>
-                        <a href="/terms" className="font-mona text-[11px] text-soft-ivory hover:text-soft-ivory sm:text-xs">Terms & Conditions</a>
+                        <a href="/privacy-policy" className="font-mona text-[11px] text-soft-ivory hover:text-soft-ivory sm:text-xs">Privacy Policy</a>
+                        <a href="/refund-policy" className="font-mona text-[11px] text-soft-ivory hover:text-soft-ivory sm:text-xs">Refund Policy</a>
+                        <a href="/terms-and-condition" className="font-mona text-[11px] text-soft-ivory hover:text-soft-ivory sm:text-xs">Terms & Conditions</a>
                     </div>
                 </div>
 

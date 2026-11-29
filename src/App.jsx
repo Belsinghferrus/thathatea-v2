@@ -18,6 +18,9 @@ import Cart from "./pages/Shop/Cart.jsx";
 import Checkout from "./pages/Shop/Checkout.jsx";
 import Orders from "./pages/Shop/Orders.jsx";
 import OrderDetails from "./pages/Shop/OrderDetails.jsx";
+import Privacy from "./pages/Privacy/Privacy.jsx"
+import RefundPolicy from "./pages/Refund/Refund.jsx";
+import TermsConditions from "./pages/Terms/Terms.jsx";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -49,6 +52,9 @@ function AppRouter() {
         <Route path={ROUTES.CHECKOUT} element={<Checkout />} />
         <Route path={ROUTES.ORDERS} element={<Orders />} />
         <Route path={ROUTES.ORDER_DETAILS} element={<OrderDetails />} />
+        <Route path={ROUTES.PRIVACY_POLICY} element={<Privacy />} />
+        <Route path={ROUTES.REFUND_POLICY} element={<RefundPolicy />} />
+        <Route path={ROUTES.TERMS_AND_CONDITIONS} element={<TermsConditions />} />
       </Routes>
     </ShopProvider>
   );
