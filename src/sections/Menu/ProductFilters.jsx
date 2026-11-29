@@ -36,17 +36,17 @@ function ProductFilters({
       <div
         role="tablist"
         aria-label="Bakery Categories"
-        className="flex items-center gap-1.5 overflow-x-auto rounded-full bg-white p-1.5 shadow-[0_4px_18px_rgba(44,24,16,0.06)] no-scrollbar"
+        className="flex items-center gap-2.5 overflow-x-auto py-1 no-scrollbar"
       >
         <button
           type="button"
           role="tab"
           aria-selected={activeCategory === "all"}
           onClick={() => onCategoryChange("all")}
-          className={`flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 font-mona text-xs font-semibold uppercase tracking-wider transition-colors duration-200 ${
+          className={`flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-4.5 py-2.5 font-mona text-xs font-semibold uppercase tracking-wider shadow-[0_4px_14px_rgba(44,24,16,0.06)] transition-colors duration-200 ${
             activeCategory === "all"
-              ? "bg-[#9C5D28] text-white shadow-sm"
-              : "text-[#5C4033] hover:bg-[#F6EFE6]"
+              ? "bg-[#9C5D28] text-white"
+              : "bg-white text-[#5C4033] hover:bg-[#FBF4E8]"
           }`}
         >
           <Coffee className="h-3.5 w-3.5" />
@@ -65,10 +65,10 @@ function ProductFilters({
               role="tab"
               aria-selected={isActive}
               onClick={() => onCategoryChange(idStr)}
-              className={`flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 font-mona text-xs font-semibold uppercase tracking-wider transition-colors duration-200 ${
+              className={`flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-4.5 py-2.5 font-mona text-xs font-semibold uppercase tracking-wider shadow-[0_4px_14px_rgba(44,24,16,0.06)] transition-colors duration-200 ${
                 isActive
-                  ? "bg-[#9C5D28] text-white shadow-sm"
-                  : "text-[#5C4033] hover:bg-[#F6EFE6]"
+                  ? "bg-[#9C5D28] text-white"
+                  : "bg-white text-[#5C4033] hover:bg-[#FBF4E8]"
               }`}
             >
               <Icon className="h-3.5 w-3.5" />

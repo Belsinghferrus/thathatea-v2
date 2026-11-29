@@ -1,14 +1,17 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Coffee,
+  Cookie,
+  CakeSlice,
+  Croissant,
+  Utensils,
   ArrowLeft,
   ArrowRight,
   RotateCcw,
   AlertCircle,
 } from "lucide-react";
 import sidebarIllustration from "../../assets/images/menu/menu-sidebar.png";
-import bakerySketch from "../../assets/images/menu/sketch.png";
-import topRightLeaves from "../../assets/images/profile/Pasted 26-11-2026 at 20.24.27.png";
+import menuBg from "../../assets/images/menu/menu-bg.jpg";
 import {
   getEffectivePrice,
   getProductCategoryId,
@@ -17,13 +20,17 @@ import {
 import ProductCard from "./ProductCard";
 import ProductFilters from "./ProductFilters";
 
-const BEVERAGE_OPTIONS = [
-  "Milk Tea",
-  "Masala Tea",
-  "Special Tea",
-  "Herbal Tea",
-  "Filter Coffee",
-];
+const CATEGORY_ICON_MAP = {
+  Cookies: Cookie,
+  Muffin: CakeSlice,
+  Bun: Croissant,
+  Cakes: CakeSlice,
+  Others: Utensils,
+};
+
+function getCategoryIcon(name) {
+  return CATEGORY_ICON_MAP[String(name || "").trim()] || Coffee;
+}
 
 function MenuSection({
   products,
@@ -34,12 +41,22 @@ function MenuSection({
   onQuickView,
 }) {
   const [activeCategory, setActiveCategory] = useState("all");
-  const [activeBeverage, setActiveBeverage] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortOption, setSortOption] = useState("default");
   const [currentPage, setCurrentPage] = useState(1);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth < 640 : false
+  );
 
-  const itemsPerPage = 8;
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 640);
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const itemsPerPage = isMobile ? 4 : 8;
   const showPopularSort = useMemo(
     () => hasPopularityData(products),
     [products]
@@ -105,13 +122,11 @@ function MenuSection({
 
   const handleCategoryChange = (catId) => {
     setActiveCategory(catId);
-    setActiveBeverage("");
     setCurrentPage(1);
   };
 
   const handleSearchChange = (value) => {
     setSearchQuery(value);
-    if (!value) setActiveBeverage("");
     setCurrentPage(1);
   };
 
@@ -120,21 +135,8 @@ function MenuSection({
     setCurrentPage(1);
   };
 
-  const handleBeverageClick = (label) => {
-    if (activeBeverage === label) {
-      setActiveBeverage("");
-      setSearchQuery("");
-    } else {
-      setActiveBeverage(label);
-      setActiveCategory("all");
-      setSearchQuery(label);
-    }
-    setCurrentPage(1);
-  };
-
   const handleClearFilters = () => {
     setActiveCategory("all");
-    setActiveBeverage("");
     setSearchQuery("");
     setSortOption("default");
     setCurrentPage(1);
@@ -150,24 +152,12 @@ function MenuSection({
       id="menu-catalog"
       className="relative w-full overflow-hidden bg-[#F4DFC4] pt-12 pb-28 sm:pt-14 lg:pb-32"
     >
-      {/* Top-Left & Top-Right Subtle Botanical / Shop Sketch Decorations */}
+      {/* Background Illustration */}
       <img
-        src={topRightLeaves}
+        src={menuBg}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute -top-6 -left-10 z-0 w-56 -scale-x-100 opacity-30 mix-blend-multiply sm:w-72"
-      />
-      <img
-        src={bakerySketch}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute top-40 -left-16 z-0 w-80 opacity-20 mix-blend-multiply lg:w-[420px]"
-      />
-      <img
-        src={topRightLeaves}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 bottom-8 z-0 w-52 opacity-25 mix-blend-multiply sm:w-72"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center opacity-30 mix-blend-multiply"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 lg:px-16">
@@ -183,49 +173,43 @@ function MenuSection({
           showPopularSort={showPopularSort}
         />
 
-        {/* Mobile / Tablet Compact Beverage Bar */}
-        <div className="mb-6 flex items-center gap-2 overflow-x-auto pb-1 lg:hidden no-scrollbar">
-          {BEVERAGE_OPTIONS.map((bev) => {
-            const isSelected = activeBeverage === bev;
-            return (
-              <button
-                key={bev}
-                type="button"
-                onClick={() => handleBeverageClick(bev)}
-                className={`flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 font-mona text-xs font-medium transition-colors ${
-                  isSelected
-                    ? "bg-[#9C5D28] text-white"
-                    : "bg-white/85 text-deep-coffee hover:bg-white"
-                }`}
-              >
-                <Coffee className="h-3.5 w-3.5" />
-                <span>{bev}</span>
-              </button>
-            );
-          })}
-        </div>
-
         {/* Main Content: Left Sidebar + 4x2 Product Grid */}
-        <div className="flex flex-col items-start gap-7 lg:flex-row">
-          {/* Desktop Left Sidebar */}
-          <aside className="hidden w-[250px] shrink-0 lg:block xl:w-[270px]">
-            <div className="flex flex-col rounded-[28px] bg-white p-5 shadow-[0_8px_28px_rgba(44,24,16,0.05)]">
+        <div className="flex flex-col gap-7 lg:flex-row lg:items-stretch">
+          {/* Desktop Left Sidebar (340px width, matches cards grid height) */}
+          <aside className="hidden w-85 shrink-0 lg:flex">
+            <div className="flex h-full w-full flex-col justify-between rounded-[28px] bg-white p-5 shadow-[0_8px_28px_rgba(44,24,16,0.05)]">
               <ul className="space-y-1">
-                {BEVERAGE_OPTIONS.map((bev) => {
-                  const isSelected = activeBeverage === bev;
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => handleCategoryChange("all")}
+                    className={`flex w-full cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2.5 text-left font-mona text-sm transition-colors ${
+                      effectiveCategory === "all"
+                        ? "bg-[#F4EFE8] font-semibold text-[#9C5D28]"
+                        : "font-medium text-deep-coffee hover:bg-[#F9F5F0]"
+                    }`}
+                  >
+                    <Coffee className="h-4 w-4 shrink-0 text-current" />
+                    <span>All</span>
+                  </button>
+                </li>
+                {categories.map((cat) => {
+                  const Icon = getCategoryIcon(cat.name);
+                  const idStr = String(cat.id);
+                  const isSelected = effectiveCategory === idStr;
                   return (
-                    <li key={bev}>
+                    <li key={cat.id}>
                       <button
                         type="button"
-                        onClick={() => handleBeverageClick(bev)}
+                        onClick={() => handleCategoryChange(idStr)}
                         className={`flex w-full cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2.5 text-left font-mona text-sm transition-colors ${
                           isSelected
                             ? "bg-[#F4EFE8] font-semibold text-[#9C5D28]"
                             : "font-medium text-deep-coffee hover:bg-[#F9F5F0]"
                         }`}
                       >
-                        <Coffee className="h-4 w-4 shrink-0 text-deep-coffee/75" />
-                        <span>{bev}</span>
+                        <Icon className="h-4 w-4 shrink-0 text-current" />
+                        <span>{cat.name}</span>
                       </button>
                     </li>
                   );
@@ -233,13 +217,13 @@ function MenuSection({
               </ul>
 
               {/* Decorative Cake & Coffee Illustration */}
-              <div className="mt-8 flex flex-col items-center px-2">
+              <div className="mt-4 flex flex-col items-center px-1 pb-2">
                 <img
                   src={sidebarIllustration}
                   alt="Pastry and cup of coffee illustration"
-                  className="h-auto w-44 object-contain"
+                  className="h-auto w-full max-w-[275px] object-contain"
                 />
-                <p className="mt-3 text-center font-allura text-3xl leading-tight text-caramel">
+                <p className="mt-3 text-center font-allura text-[34px] leading-tight text-caramel">
                   Every cup has
                   <br />a story
                 </p>
@@ -250,11 +234,11 @@ function MenuSection({
           {/* Right Area: Grid / Skeletons / Error / Empty + Pagination */}
           <div className="w-full min-w-0 flex-1">
             {loading ? (
-              <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4 xl:gap-5">
-                {Array.from({ length: 8 }).map((_, idx) => (
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 xl:gap-5">
+                {Array.from({ length: itemsPerPage }).map((_, idx) => (
                   <div
                     key={idx}
-                    className="h-[270px] animate-pulse rounded-[20px] bg-white/60 sm:h-[290px]"
+                    className="h-84.5 animate-pulse rounded-[20px] bg-white/60"
                   />
                 ))}
               </div>
@@ -277,7 +261,7 @@ function MenuSection({
                 </button>
               </div>
             ) : paginatedProducts.length > 0 ? (
-              <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4 xl:gap-5">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 xl:gap-5">
                 {paginatedProducts.map((product) => (
                   <ProductCard
                     key={product.id}
@@ -291,14 +275,10 @@ function MenuSection({
               <div className="flex min-h-[360px] flex-col items-center justify-center rounded-[28px] bg-white/75 px-6 py-12 text-center backdrop-blur-sm">
                 <Coffee className="mb-3 h-10 w-10 text-[#9C5D28]/45" />
                 <h3 className="font-mona text-lg font-bold text-deep-coffee">
-                  {activeBeverage
-                    ? `${activeBeverage} is served fresh at our outlets`
-                    : "No bakery products found"}
+                  No bakery products found
                 </h3>
                 <p className="mt-1 max-w-md font-mona text-sm text-deep-coffee/70">
-                  {activeBeverage
-                    ? "Online ordering currently lists our fresh bakery selection. Clear the filter to browse all bakery treats."
-                    : "Try adjusting your search keyword or switching category filters."}
+                  Try adjusting your search keyword or switching category filters.
                 </p>
                 <button
                   type="button"
@@ -310,34 +290,35 @@ function MenuSection({
               </div>
             )}
 
-            {/* Right-Aligned Circular Pagination Arrows */}
-            {!loading && !error && totalPages > 1 && (
-              <div className="mt-7 flex items-center justify-end gap-2.5">
-                <span className="mr-2 font-mona text-xs font-medium text-deep-coffee/65">
-                  Page {safePage} of {totalPages}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => handlePageChange(safePage - 1)}
-                  disabled={safePage === 1}
-                  aria-label="Previous page"
-                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#9C5D28]/25 bg-white text-[#9C5D28] shadow-xs transition-colors hover:bg-[#9C5D28] hover:text-white disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-white disabled:hover:text-[#9C5D28]"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handlePageChange(safePage + 1)}
-                  disabled={safePage === totalPages}
-                  aria-label="Next page"
-                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#9C5D28]/25 bg-white text-[#9C5D28] shadow-xs transition-colors hover:bg-[#9C5D28] hover:text-white disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-white disabled:hover:text-[#9C5D28]"
-                >
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-              </div>
-            )}
           </div>
         </div>
+
+        {/* Right-Aligned Circular Pagination Arrows (below Sidebar + Cards row) */}
+        {!loading && !error && totalPages > 1 && (
+          <div className="mt-7 flex items-center justify-end gap-2.5">
+            <span className="mr-2 font-mona text-xs font-medium text-deep-coffee/65">
+              Page {safePage} of {totalPages}
+            </span>
+            <button
+              type="button"
+              onClick={() => handlePageChange(safePage - 1)}
+              disabled={safePage === 1}
+              aria-label="Previous page"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#9C5D28]/25 bg-white text-[#9C5D28] shadow-xs transition-colors hover:bg-[#9C5D28] hover:text-white disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-white disabled:hover:text-[#9C5D28]"
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => handlePageChange(safePage + 1)}
+              disabled={safePage === totalPages}
+              aria-label="Next page"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#9C5D28]/25 bg-white text-[#9C5D28] shadow-xs transition-colors hover:bg-[#9C5D28] hover:text-white disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-white disabled:hover:text-[#9C5D28]"
+            >
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

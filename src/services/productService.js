@@ -1,9 +1,4 @@
-import bunFallback from "../assets/images/home/bun.png";
-import cakeFallback from "../assets/images/home/menu-cake.png";
-import biscuitFallback from "../assets/images/home/biscuit.png";
-import snacksFallback from "../assets/images/home/menu-snacks.png";
-import teaFallback from "../assets/images/home/menu-tea.png";
-import heroFallback from "../assets/images/menu/menu-hero.png";
+import mascotFallback from "../assets/images/home/hero-mascot.png";
 
 export const API_PRODUCTS_URL =
   "https://note-api.thathatea.com/api/app/product/list";
@@ -94,14 +89,8 @@ export function getProductImageUrl(product) {
   return `${PRODUCT_IMAGE_BASE_URL}${selected.replace(/^\/+/, "")}`;
 }
 
-export function getFallbackProductImage(categoryName) {
-  const lower = String(categoryName || "").toLowerCase();
-  if (lower.includes("cake") || lower.includes("muffin")) return cakeFallback;
-  if (lower.includes("bun")) return bunFallback;
-  if (lower.includes("cookie")) return biscuitFallback;
-  if (lower.includes("tea") || lower.includes("coffee")) return teaFallback;
-  if (lower.includes("other") || lower.includes("snack")) return snacksFallback;
-  return heroFallback;
+export function getFallbackProductImage() {
+  return mascotFallback;
 }
 
 export function hasPopularityData(products) {

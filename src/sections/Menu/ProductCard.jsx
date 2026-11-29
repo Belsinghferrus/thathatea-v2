@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Eye, Sparkles } from "lucide-react";
+import { Eye, Sparkles, Minus, Plus } from "lucide-react";
 import { useShop } from "../../context/ShopContext";
 import {
   formatPrice,
@@ -12,18 +12,24 @@ import {
 } from "../../services/productService";
 
 function ProductCard({ product, variant = "grid", onQuickView }) {
-  const { addToCart } = useShop();
+  const { cartItems, addToCart, updateQuantity } = useShop();
   const [imgFailed, setImgFailed] = useState(false);
-  const [justAdded, setJustAdded] = useState(false);
+
+  const cartItem = cartItems.find(
+    (item) => String(item.id) === String(product.id)
+  );
+  const cartQty = cartItem?.quantity || 0;
 
   const apiImageUrl = getProductImageUrl(product);
   const fallbackImage = getFallbackProductImage(product.category_name);
-  const displayImage = !imgFailed && apiImageUrl ? apiImageUrl : fallbackImage;
+  const usingFallback = imgFailed || !apiImageUrl;
+  const displayImage = usingFallback ? fallbackImage : apiImageUrl;
 
   const sellingPrice = getEffectivePrice(product);
   const originalPrice = getOriginalPrice(product);
   const hasDiscount = productHasDiscount(product);
   const available = isProductAvailable(product);
+  const maxQty = Number(product.max) > 0 ? Number(product.max) : 100;
   const isVerifiedPopular =
     product?.is_popular === true || product?.is_bestseller === true;
 
@@ -39,8 +45,17 @@ function ProductCard({ product, variant = "grid", onQuickView }) {
       min: product.min,
       max: product.max,
     });
-    setJustAdded(true);
-    window.setTimeout(() => setJustAdded(false), 1100);
+  };
+
+  const handleDecrement = (e) => {
+    e.stopPropagation();
+    updateQuantity(product.id, -1);
+  };
+
+  const handleIncrement = (e) => {
+    e.stopPropagation();
+    if (cartQty >= maxQty) return;
+    updateQuantity(product.id, 1);
   };
 
   const handleOpenQuickView = (e) => {
@@ -65,13 +80,15 @@ function ProductCard({ product, variant = "grid", onQuickView }) {
     return (
       <article className="group relative flex h-full flex-col overflow-hidden rounded-[20px] bg-white shadow-[0_6px_22px_rgba(44,24,16,0.06)] transition-shadow duration-200 hover:shadow-[0_12px_28px_rgba(44,24,16,0.11)]">
         {/* Upper Product Image */}
-        <div className="relative h-40 w-full shrink-0 overflow-hidden bg-[#F4EADD]">
+        <div className="relative h-40 w-full shrink-0 overflow-hidden bg-[#FBF4E8]">
           <img
             src={displayImage}
             alt={product.name}
             onError={() => setImgFailed(true)}
             loading="lazy"
-            className="h-full w-full object-cover"
+            className={`h-full w-full ${
+              usingFallback ? "object-contain p-2" : "object-cover"
+            }`}
           />
 
           {isVerifiedPopular && (
@@ -105,20 +122,43 @@ function ProductCard({ product, variant = "grid", onQuickView }) {
               )}
             </div>
 
-            <button
-              type="button"
-              onClick={handleAdd}
-              disabled={!available}
-              className={`cursor-pointer rounded-lg px-3.5 py-1.5 font-mona text-[11px] font-bold uppercase tracking-wide transition-colors ${
-                !available
-                  ? "cursor-not-allowed bg-neutral-200 text-neutral-400"
-                  : justAdded
-                    ? "bg-deep-coffee text-white"
+            {cartQty > 0 ? (
+              <div className="inline-flex h-7.5 items-center overflow-hidden rounded-lg bg-[#A76024] text-white shadow-xs">
+                <button
+                  type="button"
+                  onClick={handleDecrement}
+                  aria-label={`Decrease quantity of ${product.name}`}
+                  className="flex h-full cursor-pointer items-center justify-center px-2 transition-colors hover:bg-[#8E4F1B]"
+                >
+                  <Minus className="h-3 w-3" />
+                </button>
+                <span className="min-w-5 text-center font-mona text-[11px] font-bold">
+                  {cartQty}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleIncrement}
+                  disabled={cartQty >= maxQty}
+                  aria-label={`Increase quantity of ${product.name}`}
+                  className="flex h-full cursor-pointer items-center justify-center px-2 transition-colors hover:bg-[#8E4F1B] disabled:cursor-not-allowed disabled:opacity-45"
+                >
+                  <Plus className="h-3 w-3" />
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={handleAdd}
+                disabled={!available}
+                className={`cursor-pointer rounded-lg px-3.5 py-1.5 font-mona text-[11px] font-bold uppercase tracking-wide transition-colors ${
+                  !available
+                    ? "cursor-not-allowed bg-neutral-200 text-neutral-400"
                     : "bg-[#F3EFEA] text-deep-coffee hover:bg-caramel hover:text-white"
-              }`}
-            >
-              {!available ? "Out" : justAdded ? "Added" : "Add"}
-            </button>
+                }`}
+              >
+                {!available ? "Out" : "Add"}
+              </button>
+            )}
           </div>
         </div>
       </article>
@@ -126,14 +166,16 @@ function ProductCard({ product, variant = "grid", onQuickView }) {
   }
 
   return (
-    <article className="group relative flex h-[270px] w-full flex-col justify-end overflow-hidden rounded-[20px] bg-[#2C1810] shadow-[0_8px_24px_rgba(44,24,16,0.12)] transition-shadow duration-200 hover:shadow-[0_14px_32px_rgba(44,24,16,0.18)] sm:h-[290px]">
+    <article className="group relative flex h-84.5 w-full flex-col justify-end overflow-hidden rounded-[20px] bg-[#FBF4E8] shadow-[0_8px_24px_rgba(44,24,16,0.12)] transition-shadow duration-200 hover:shadow-[0_14px_32px_rgba(44,24,16,0.18)]">
       {/* Full-Background Product Image */}
       <img
         src={displayImage}
         alt={product.name}
         onError={() => setImgFailed(true)}
         loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover"
+        className={`absolute inset-0 h-full w-full ${
+          usingFallback ? "object-contain pt-3" : "object-cover"
+        }`}
       />
 
       {/* Dark Bottom Gradient Overlay */}
@@ -166,20 +208,43 @@ function ProductCard({ product, variant = "grid", onQuickView }) {
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={handleAdd}
-            disabled={!available}
-            className={`cursor-pointer rounded-lg px-4 py-1.5 font-mona text-[11px] font-bold uppercase tracking-wider text-white transition-colors ${
-              !available
-                ? "cursor-not-allowed bg-white/20 text-white/60"
-                : justAdded
-                  ? "bg-deep-coffee"
+          {cartQty > 0 ? (
+            <div className="inline-flex h-7.5 items-center overflow-hidden rounded-lg bg-[#A76024] text-white shadow-xs">
+              <button
+                type="button"
+                onClick={handleDecrement}
+                aria-label={`Decrease quantity of ${product.name}`}
+                className="flex h-full cursor-pointer items-center justify-center px-2.5 transition-colors hover:bg-[#8E4F1B]"
+              >
+                <Minus className="h-3 w-3" />
+              </button>
+              <span className="min-w-5 text-center font-mona text-[11px] font-bold">
+                {cartQty}
+              </span>
+              <button
+                type="button"
+                onClick={handleIncrement}
+                disabled={cartQty >= maxQty}
+                aria-label={`Increase quantity of ${product.name}`}
+                className="flex h-full cursor-pointer items-center justify-center px-2.5 transition-colors hover:bg-[#8E4F1B] disabled:cursor-not-allowed disabled:opacity-45"
+              >
+                <Plus className="h-3 w-3" />
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={handleAdd}
+              disabled={!available}
+              className={`cursor-pointer rounded-lg px-4 py-1.5 font-mona text-[11px] font-bold uppercase tracking-wider text-white transition-colors ${
+                !available
+                  ? "cursor-not-allowed bg-white/20 text-white/60"
                   : "bg-[#A76024] hover:bg-[#8E4F1B]"
-            }`}
-          >
-            {!available ? "Out" : justAdded ? "Added" : "Add"}
-          </button>
+              }`}
+            >
+              {!available ? "Out" : "Add"}
+            </button>
+          )}
         </div>
       </div>
     </article>

@@ -17,7 +17,8 @@ function ComboCard({ product }) {
 
   const apiImageUrl = getProductImageUrl(product);
   const fallbackImage = getFallbackProductImage(product.category_name);
-  const displayImage = !imgFailed && apiImageUrl ? apiImageUrl : fallbackImage;
+  const usingFallback = imgFailed || !apiImageUrl;
+  const displayImage = usingFallback ? fallbackImage : apiImageUrl;
 
   const sellingPrice = getEffectivePrice(product);
   const originalPrice = getOriginalPrice(product);
@@ -42,13 +43,15 @@ function ComboCard({ product }) {
       }}
       className="flex cursor-pointer items-center gap-3.5 rounded-2xl bg-[#FBF4E8] p-3.5 shadow-md transition-transform duration-200 hover:-translate-y-0.5"
     >
-      <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[#EEDCC5]">
+      <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[#F4E6D3]">
         <img
           src={displayImage}
           alt={product.name}
           onError={() => setImgFailed(true)}
           loading="lazy"
-          className="h-full w-full object-cover"
+          className={`h-full w-full ${
+            usingFallback ? "object-contain p-1" : "object-cover"
+          }`}
         />
       </div>
 
