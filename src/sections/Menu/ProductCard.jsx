@@ -2,10 +2,9 @@ import { useState } from "react";
 import { Eye, Sparkles, Minus, Plus } from "lucide-react";
 import { useShop } from "../../context/ShopContext";
 import {
-  formatPrice,
   getEffectivePrice,
-  getFallbackProductImage,
   getOriginalPrice,
+  productHasDiscount,
   getProductImageUrl,
   isProductAvailable,
   productHasDiscount,
@@ -106,17 +105,18 @@ function ProductCard({ product, variant = "grid", onQuickView }) {
           <h3 className="line-clamp-1 font-mona text-sm font-bold text-deep-coffee sm:text-[15px]">
             {product.name}
           </h3>
-          <p className="mt-1 line-clamp-2 min-h-[2.4em] font-mona text-xs leading-snug text-deep-coffee/65">
-            {product.description || "Freshly prepared at Thatha Tea."}
+          <p className="mt-1 font-mona text-[10px] text-white/70 sm:text-xs line-clamp-2">
+            {product.description || "A warm and soft eggless treat."}
           </p>
-
-          <div className="mt-auto flex items-end justify-between gap-2 pt-3">
-            <div className="flex flex-col">
-              <span className="font-mona text-base font-bold text-deep-coffee">
-                {formatPrice(sellingPrice)}
+          
+          {/* Price and Action Toggle */}
+          <div className="mt-3 flex items-center justify-between">
+            <div className="flex items-baseline gap-2">
+              <span className="font-thunder text-lg text-white sm:text-xl">
+                {formatPrice(price)}
               </span>
               {hasDiscount && (
-                <span className="font-mona text-[11px] font-medium text-caramel line-through">
+                <span className="font-mona text-xs text-white/50 line-through">
                   {formatPrice(originalPrice)}
                 </span>
               )}
@@ -247,8 +247,6 @@ function ProductCard({ product, variant = "grid", onQuickView }) {
           )}
         </div>
       </div>
-    </article>
+    </div>
   );
 }
-
-export default ProductCard;

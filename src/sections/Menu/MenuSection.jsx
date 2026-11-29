@@ -9,6 +9,7 @@ import {
   ArrowRight,
   RotateCcw,
   AlertCircle,
+  Loader2,
 } from "lucide-react";
 import sidebarIllustration from "../../assets/images/menu/menu-sidebar.png";
 import menuBg from "../../assets/images/menu/menu-bg.jpg";
@@ -82,12 +83,8 @@ function MenuSection({
     if (effectiveQuery) {
       result = result.filter(
         (p) =>
-          String(p.name || "")
-            .toLowerCase()
-            .includes(effectiveQuery) ||
-          String(p.description || "")
-            .toLowerCase()
-            .includes(effectiveQuery)
+          String(p.name || "").toLowerCase().includes(effectiveQuery) ||
+          String(p.description || "").toLowerCase().includes(effectiveQuery)
       );
     }
 
@@ -96,9 +93,7 @@ function MenuSection({
     } else if (sortOption === "price-high") {
       result.sort((a, b) => getEffectivePrice(b) - getEffectivePrice(a));
     } else if (sortOption === "name-asc") {
-      result.sort((a, b) =>
-        String(a.name || "").localeCompare(String(b.name || ""))
-      );
+      result.sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
     } else if (sortOption === "popular" && showPopularSort) {
       result.sort((a, b) => {
         const popA = Number(a.popularity ?? (a.is_popular ? 1 : 0));
@@ -110,16 +105,32 @@ function MenuSection({
     return result;
   }, [products, effectiveCategory, searchQuery, sortOption, showPopularSort]);
 
-  const totalPages = Math.max(
-    1,
-    Math.ceil(filteredProducts.length / itemsPerPage)
-  );
+  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / itemsPerPage));
   const safePage = Math.min(currentPage, totalPages);
   const paginatedProducts = filteredProducts.slice(
     (safePage - 1) * itemsPerPage,
     safePage * itemsPerPage
   );
 
+  // Cart Handlers
+  const handleAdd = (id) => {
+    setCartQuantities((prev) => ({ ...prev, [id]: 1 }));
+  };
+  const handleIncrement = (id) => {
+    setCartQuantities((prev) => ({ ...prev, [id]: (prev[id] || 0) + 1 }));
+  };
+  const handleDecrement = (id) => {
+    setCartQuantities((prev) => {
+      const newQty = (prev[id] || 0) - 1;
+      if (newQty <= 0) {
+        const { [id]: _, ...rest } = prev;
+        return rest;
+      }
+      return { ...prev, [id]: newQty };
+    });
+  };
+
+  // Filter Handlers
   const handleCategoryChange = (catId) => {
     setActiveCategory(catId);
     setCurrentPage(1);
@@ -148,9 +159,10 @@ function MenuSection({
   };
 
   return (
+    // MODIFIED: Fixed height 100svh with flex-col
     <section
       id="menu-catalog"
-      className="relative w-full overflow-hidden bg-[#F4DFC4] pt-12 pb-28 sm:pt-14 lg:pb-32"
+      className="relative flex h-[100svh] w-full flex-col overflow-hidden bg-[#F4DFC4] pt-24 pb-6 lg:pt-28"
     >
       {/* Background Illustration */}
       <img
@@ -320,6 +332,12 @@ function MenuSection({
           </div>
         )}
       </div>
+      
+      {/* Utility to hide scrollbar */}
+      <style dangerouslySetInnerHTML={{__html: `
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+      `}} />
     </section>
   );
 }
