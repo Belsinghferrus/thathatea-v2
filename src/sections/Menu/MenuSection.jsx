@@ -160,7 +160,7 @@ function MenuSection({
         className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center opacity-30 mix-blend-multiply"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 lg:px-16">
+      <div className="relative z-10 mx-auto w-full max-w-360 px-6 lg:px-16">
         {/* Top Bar: Category Pills + Search + Sort */}
         <ProductFilters
           categories={categories}
@@ -221,7 +221,7 @@ function MenuSection({
                 <img
                   src={sidebarIllustration}
                   alt="Pastry and cup of coffee illustration"
-                  className="h-auto w-full max-w-[275px] object-contain"
+                  className="h-auto w-full max-w-68.75 object-contain"
                 />
                 <p className="mt-3 text-center font-allura text-[34px] leading-tight text-caramel">
                   Every cup has
@@ -243,7 +243,7 @@ function MenuSection({
                 ))}
               </div>
             ) : error ? (
-              <div className="flex min-h-[360px] flex-col items-center justify-center rounded-[28px] bg-white/75 px-6 py-12 text-center backdrop-blur-sm">
+              <div className="flex min-h-90 flex-col items-center justify-center rounded-[28px] bg-white/75 px-6 py-12 text-center backdrop-blur-sm">
                 <AlertCircle className="mb-3 h-10 w-10 text-caramel" />
                 <h3 className="font-mona text-lg font-bold text-deep-coffee">
                   Unable to load menu items
@@ -272,7 +272,7 @@ function MenuSection({
                 ))}
               </div>
             ) : (
-              <div className="flex min-h-[360px] flex-col items-center justify-center rounded-[28px] bg-white/75 px-6 py-12 text-center backdrop-blur-sm">
+              <div className="flex min-h-90 flex-col items-center justify-center rounded-[28px] bg-white/75 px-6 py-12 text-center backdrop-blur-sm">
                 <Coffee className="mb-3 h-10 w-10 text-[#9C5D28]/45" />
                 <h3 className="font-mona text-lg font-bold text-deep-coffee">
                   No bakery products found

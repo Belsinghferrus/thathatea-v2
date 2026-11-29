@@ -123,7 +123,7 @@ function ProductCard({ product, variant = "grid", onQuickView }) {
             </div>
 
             {cartQty > 0 ? (
-              <div className="inline-flex h-7.5 items-center overflow-hidden rounded-lg bg-[#A76024] text-white shadow-xs">
+              <div className="inline-flex h-7.5 items-center overflow-hidden rounded-lg bg-caramel text-white shadow-xs">
                 <button
                   type="button"
                   onClick={handleDecrement}
@@ -181,7 +181,7 @@ function ProductCard({ product, variant = "grid", onQuickView }) {
       {/* Dark Bottom Gradient Overlay */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#180B05]/95 via-[#180B05]/50 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#180B05]/95 via-[#180B05]/50 to-transparent"
       />
 
       {/* Quick-View Eye Icon */}
@@ -209,7 +209,7 @@ function ProductCard({ product, variant = "grid", onQuickView }) {
           </div>
 
           {cartQty > 0 ? (
-            <div className="inline-flex h-7.5 items-center overflow-hidden rounded-lg bg-[#A76024] text-white shadow-xs">
+            <div className="inline-flex h-7.5 items-center overflow-hidden rounded-lg bg-caramel text-white shadow-xs">
               <button
                 type="button"
                 onClick={handleDecrement}
@@ -239,7 +239,7 @@ function ProductCard({ product, variant = "grid", onQuickView }) {
               className={`cursor-pointer rounded-lg px-4 py-1.5 font-mona text-[11px] font-bold uppercase tracking-wider text-white transition-colors ${
                 !available
                   ? "cursor-not-allowed bg-white/20 text-white/60"
-                  : "bg-[#A76024] hover:bg-[#8E4F1B]"
+                  : "bg-caramel hover:bg-[#8E4F1B]"
               }`}
             >
               {!available ? "Out" : "Add"}
