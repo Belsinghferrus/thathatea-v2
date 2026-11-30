@@ -277,7 +277,7 @@ function Hero() {
                                             </div>
                                             <div
                                                 className={[
-                                                    "mt-3.5 font-mona text-[0.78rem] font-bold uppercase leading-[1.45] tracking-[0.025em] text-deep-coffee sm:text-[0.84rem]",
+                                                    "mt-3.5 font-mona text-[0.78rem] font-bold uppercase leading-[1.45] tracking-wide text-deep-coffee sm:text-[0.84rem]",
                                                     !item.highlight ? "pt-0.5" : "",
                                                 ]
                                                     .filter(Boolean)

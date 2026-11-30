@@ -15,7 +15,7 @@ function CallToAction() {
         
         {/* Left Background Image (Elements anchored to the right) */}
         <div 
-          className="absolute inset-0 z-0 bg-cover bg-right-bottom bg-no-repeat opacity-100 lg:bg-cover lg:bg-right"
+          className="absolute inset-0 z-0 bg-cover bg-bottom-right bg-no-repeat opacity-100 lg:bg-cover lg:bg-right"
           style={{ backgroundImage: `url(${ctaLeftBg})` }}
         />
 

@@ -15,7 +15,7 @@ function ShippingAddressCard({ address, onEdit }) {
     .join(", ");
 
   return (
-    <article className="flex flex-col justify-between rounded-[12px] border border-[#E6D9C5] bg-white p-6">
+    <article className="flex flex-col justify-between rounded-xl border border-[#E6D9C5] bg-white p-6">
       <div>
         {/* Top Row: Location Pin + Label */}
         <div className="flex items-center gap-1.5">
@@ -117,7 +117,7 @@ function ShippingAddresses() {
 
       {/* Inline Add / Edit Form */}
       {formMode && (
-        <div className="mt-5 rounded-[12px] border border-[#E6D9C5] bg-white p-6">
+        <div className="mt-5 rounded-xl border border-[#E6D9C5] bg-white p-6">
           <div className="mb-4 flex items-center justify-between gap-2">
             <h3 className="font-mona text-sm font-semibold text-deep-coffee sm:text-base">
               {formMode === "edit"
@@ -157,7 +157,7 @@ function ShippingAddresses() {
         )
       ) : (
         !formMode && (
-          <div className="mt-5 flex flex-col items-center rounded-[12px] border border-[#E6D9C5] bg-white px-6 py-10 text-center">
+          <div className="mt-5 flex flex-col items-center rounded-xl border border-[#E6D9C5] bg-white px-6 py-10 text-center">
             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F6EFE2] text-[#A75D20]">
               <MapPin className="h-5 w-5" />
             </div>

@@ -12,7 +12,7 @@ function Franchise() {
         <img
           src={decoLeftImage}
           alt=""
-          className="h-full w-auto object-contain object-left-bottom"
+          className="h-full w-auto object-contain object-bottom-left"
         />
       </div>
 

@@ -38,7 +38,7 @@ function CartDrawer() {
       />
 
       {/* Right-Side Drawer */}
-      <aside className="relative z-10 flex h-full w-full max-w-[390px] flex-col bg-white shadow-2xl">
+      <aside className="relative z-10 flex h-full w-full max-w-97.5 flex-col bg-white shadow-2xl">
         {/* Top Header */}
         <div className="flex items-center justify-between bg-caramel px-5 py-4 text-white">
           <h2 className="font-mona text-base font-bold tracking-tight">
