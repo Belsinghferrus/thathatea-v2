@@ -268,7 +268,6 @@ export function ShopProvider({ children }) {
         },
       ];
     });
-    setIsCartDrawerOpen(true);
   };
 
   const updateQuantity = (id, delta) => {

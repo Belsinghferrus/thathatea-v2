@@ -54,7 +54,7 @@ const specialties = [
               <span className="font-allura text-3xl leading-none sm:text-4xl lg:text-[2rem]">Our Specialties</span>
             </div>
   
-            <h2 className="mt-2 font-thunder text-4xl font-bold uppercase leading-none tracking-[-0.02em] text-deep-coffee sm:text-5xl lg:text-[3.2rem]">
+            <h2 className="mt-2 font-thunder text-4xl uppercase leading-none tracking-[-0.02em] text-deep-coffee sm:text-5xl lg:text-[3.2rem]">
               More Than<br />Just Tea
             </h2>
   

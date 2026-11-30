@@ -48,7 +48,7 @@ function Story() {
               Our Story
             </span>
 
-            <h2 className="mt-2 font-thunder text-3xl font-bold uppercase leading-[1.2] tracking-[-0.02em] text-deep-coffee sm:text-4xl lg:text-5xl xl:text-[3rem]">
+            <h2 className="mt-2 font-thunder text-3xl uppercase leading-[1.2] tracking-[-0.02em] text-deep-coffee sm:text-4xl lg:text-5xl xl:text-[3rem]">
               A Little Chai<br />
               A Lifetime of Memories
             </h2>

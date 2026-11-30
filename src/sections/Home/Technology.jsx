@@ -1,4 +1,3 @@
-import React from "react";
 import { ArrowRight } from "lucide-react";
 
 // --- REPLACE THESE IMPORTS WITH YOUR ACTUAL PNG PATHS ---
@@ -30,7 +29,7 @@ function Technology() {
                         Technology & Data
                     </span>
 
-                    <h2 className="mt-2 font-thunder text-4xl font-bold uppercase leading-none tracking-[-0.02em] text-deep-coffee sm:text-5xl lg:text-6xl xl:text-[4.5rem]">
+                    <h2 className="mt-2 font-thunder text-4xl uppercase leading-none tracking-[-0.02em] text-deep-coffee sm:text-5xl lg:text-6xl xl:text-[4.5rem]">
                         The Engine Behind<br />Our Growth.
                     </h2>
 

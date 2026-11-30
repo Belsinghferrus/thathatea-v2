@@ -1,4 +1,3 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, Coffee, CakeSlice, Croissant, Cookie } from "lucide-react";
 
@@ -97,7 +96,7 @@ function Menu() {
                         />
 
                         {/* Main Heading */}
-                        <h2 className="mt-2 font-thunder text-3xl font-bold uppercase leading-none tracking-[-0.02em] text-deep-coffee sm:text-5xl lg:text-4xl xl:text-[4rem]">
+                        <h2 className="mt-2 font-thunder text-3xl uppercase leading-none tracking-[-0.02em] text-deep-coffee sm:text-5xl lg:text-4xl xl:text-[4rem]">
                             Simple Flavours.<br />Everyday Favourites.
                         </h2>
 

@@ -1,4 +1,3 @@
-import React from "react";
 import { MapPin, Mail, Phone, Store, ArrowUpRight, Apple, Play } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { ROUTES } from "../constant/routes.js";
@@ -90,7 +89,13 @@ function Footer() {
                             <li className="flex items-start gap-3 text-center lg:text-left">
                                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#E1CBB1]" />
                                 <span className="font-mona text-xs leading-relaxed text-soft-ivory/80 sm:text-sm">
-                                    17/1, Saint Thomas Town,<br />Kammonahalli<br />Bengaluru, KA 560084
+                                    17/1, Saint Thomas Town,<br />Kammanahalli<br />Bengaluru, KA 560084
+                                </span>
+                            </li>
+                            <li className="flex items-start gap-3 text-center lg:text-left">
+                                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#E1CBB1]" />
+                                <span className="font-mona text-xs leading-relaxed text-soft-ivory/80 sm:text-sm">
+                                    01/1, ABCD Town,<br />Valasaravakkam<br />Chennai, TN 001122
                                 </span>
                             </li>
                             <li className="flex items-center gap-3">

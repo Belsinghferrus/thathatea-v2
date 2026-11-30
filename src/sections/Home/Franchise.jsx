@@ -30,7 +30,7 @@ function Franchise() {
           </span>
 
           {/* Main Heading */}
-          <h2 className="mt-2 font-thunder text-4xl font-bold uppercase leading-none tracking-[-0.02em] text-deep-coffee sm:text-5xl lg:text-6xl xl:text-[4rem]">
+          <h2 className="mt-2 font-thunder text-4xl uppercase leading-none tracking-[-0.02em] text-deep-coffee sm:text-5xl lg:text-6xl xl:text-[4rem]">
             Own a Tea Cafe<br />That People Love.
           </h2>
 

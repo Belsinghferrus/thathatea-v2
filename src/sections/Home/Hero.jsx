@@ -277,14 +277,14 @@ function Hero() {
                                             </div>
                                             <div
                                                 className={[
-                                                    "mt-3.5 font-mona text-[0.78rem] font-bold uppercase leading-[1.45] tracking-wide text-deep-coffee sm:text-[0.84rem]",
+                                                    "mt-3.5 font-mona text-[0.78rem] font-medium uppercase leading-[1.45] tracking-wide text-deep-coffee sm:text-[0.84rem]",
                                                     !item.highlight ? "pt-0.5" : "",
                                                 ]
                                                     .filter(Boolean)
                                                     .join(" ")}
                                             >
                                                 {item.highlight && (
-                                                    <span className="mb-0.5 block text-[0.92rem] font-extrabold leading-tight text-caramel sm:text-[0.98rem]">
+                                                    <span className="mb-0.5 block text-[0.92rem] font-semibold leading-tight text-caramel sm:text-[0.98rem]">
                                                         {item.highlight}
                                                     </span>
                                                 )}

@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "../../constant/routes.js";
 
@@ -66,8 +66,8 @@ function TwoExpressions() {
                 onClick={() => navigate(ROUTES.MENU)}
                 className="group relative z-30 mt-6 inline-flex items-center gap-2.5 rounded-xl bg-caramel px-6 py-3 font-mona text-xs font-semibold uppercase tracking-widest text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-deep-coffee hover:shadow-lg sm:text-sm"
               >
-                Visit Now
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                Visit Us
+                <ExternalLink className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </button>
             </div>
 
@@ -105,8 +105,8 @@ function TwoExpressions() {
                 onClick={() => navigate(ROUTES.MENU)}
                 className="group relative z-30 mt-6 inline-flex items-center gap-2.5 rounded-xl bg-caramel px-6 py-3 font-mona text-xs font-semibold uppercase tracking-widest text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-deep-coffee hover:shadow-lg sm:text-sm"
               >
-                Visit Now
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                Visit Us
+                <ExternalLink className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </button>
             </div>
 
