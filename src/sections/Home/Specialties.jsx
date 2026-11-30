@@ -1,4 +1,4 @@
-import React, {useRef} from "react";
+import { useRef } from "react";
 import { Coffee, ArrowRight, ArrowLeft } from "lucide-react";
 
 import teaImg from "../../assets/images/home/tea2.png";
@@ -49,9 +49,9 @@ const specialties = [
           {/* LEFT SIDE: Text Content */}
           <div className="relative z-10 flex w-full flex-col items-center text-center lg:absolute lg:left-7.5 lg:top-[75px] lg:h-33 lg:w-[259px] lg:items-start lg:text-left">
             
-            <div className="flex items-center gap-2 text-caramel">
-              <Coffee className="h-5 w-5" />
-              <span className="font-allura text-3xl sm:text-4xl lg:text-[2rem]">Our Specialties</span>
+            <div className="flex items-baseline gap-2 text-caramel">
+              <Coffee className="h-4.5 w-4.5 shrink-0" />
+              <span className="font-allura text-3xl leading-none sm:text-4xl lg:text-[2rem]">Our Specialties</span>
             </div>
   
             <h2 className="mt-2 font-thunder text-4xl font-bold uppercase leading-none tracking-[-0.02em] text-deep-coffee sm:text-5xl lg:text-[3.2rem]">

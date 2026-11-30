@@ -7,6 +7,7 @@ import BestSellingSection from "../../sections/Menu/BestSellingSection.jsx";
 import MenuSection from "../../sections/Menu/MenuSection.jsx";
 import CombosSection from "../../sections/Menu/CombosSection.jsx";
 import ProductQuickViewModal from "../../sections/Menu/ProductQuickViewModal.jsx";
+import CartDrawer from "../../sections/Menu/CartDrawer.jsx";
 import { fetchBakeryMenu } from "../../services/productService";
 
 function Menu() {
@@ -88,6 +89,8 @@ function Menu() {
         triggerRef={modalTriggerRef}
         onClose={handleCloseModal}
       />
+
+      <CartDrawer />
     </>
   );
 }

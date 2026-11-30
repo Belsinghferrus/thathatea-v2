@@ -1,7 +1,6 @@
-import React from "react";
 import { ArrowRight } from "lucide-react";
-import mascotThumbsUp from "../../assets/images/home/mascot1.png"; 
-import decoLeftImage from "../../assets/images/home/tea-leaf.png"; 
+import mascotThumbsUp from "../../assets/images/home/mascot1.png";
+import decoLeftImage from "../../assets/images/home/franchise-left.png";
 
 function Franchise() {
   return (
@@ -9,11 +8,11 @@ function Franchise() {
     <section className="relative w-full overflow-hidden bg-soft-ivory pt-16 pb-0 lg:pt-24 lg:pb-0">
       
       {/* LEFT DECORATION - Hidden on mobile, visible on desktop */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-0 hidden w-[30%] lg:block">
-        <img 
-          src={decoLeftImage} 
-          alt="" 
-          className="h-full w-full object-cover object-bottom-left"
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-0 hidden max-w-[28%] lg:block">
+        <img
+          src={decoLeftImage}
+          alt=""
+          className="h-full w-auto object-contain object-left-bottom"
         />
       </div>
 
@@ -32,7 +31,7 @@ function Franchise() {
 
           {/* Main Heading */}
           <h2 className="mt-2 font-thunder text-4xl font-bold uppercase leading-none tracking-[-0.02em] text-deep-coffee sm:text-5xl lg:text-6xl xl:text-[4rem]">
-            Own a Tea Cafe<br />That People Want.
+            Own a Tea Cafe<br />That People Love.
           </h2>
 
           {/* Body Text */}

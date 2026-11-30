@@ -1,4 +1,3 @@
-import React from "react";
 import { ArrowRight } from "lucide-react";
 
 import mascotChair from "../../assets/images/home/mascot2.png"; 
@@ -16,13 +15,13 @@ function Story() {
       
       {/* Decorative Images */}
       <div className="pointer-events-none absolute inset-0 z-0">
-        <img src={decoLeaves} alt="" className="absolute -left-10 top-10 w-32 opacity-100 lg:left-4 lg:top-16 lg:w-48 xl:w-56" />
+        <img src={decoLeaves} alt="" className="absolute left-0 top-10 m-0 w-32 p-0 opacity-100 lg:left-0 lg:top-16 lg:w-48 xl:w-56" />
         {/* Fixed w-38 to w-40 and w-88 to w-80 for Tailwind compatibility */}
         <img src={decoGlass} alt="" className="absolute -left-6 bottom-0 w-40 opacity-100 lg:left-0 lg:bottom-0 lg:w-40 xl:w-80" />
         {/* Fixed lg:top-200 to lg:top-50 */}
         <img src={decoScroll} alt="" className="absolute left-[45%] top-8 w-16 opacity-100 lg:left-[68%] lg:top-75 lg:w-24" />
         <img src={decoSpices} alt="" className="absolute bottom-16 left-[35%] w-12 opacity-100 lg:bottom-24 lg:left-[45%] lg:w-20" />
-        <img src={decoTeaPour} alt="" className="absolute -right-10 top-10 w-32 opacity-100 lg:right-0 lg:top-16 lg:w-48 xl:w-56" />
+        <img src={decoTeaPour} alt="" className="absolute right-0 top-10 m-0 w-32 p-0 opacity-100 lg:right-0 lg:top-16 lg:w-48 xl:w-56" />
         <img src={decoBoiler} alt="" className="absolute -bottom-4 right-0 hidden w-32 opacity-100 sm:block md:w-48 lg:-bottom-6 lg:right-8 lg:w-56 xl:w-64" />
       </div>
 
@@ -38,7 +37,7 @@ function Story() {
             <img
               src={mascotChair}
               alt="Thatha enjoying a cup of chai in a rocking chair"
-              className="relative z-10 w-full max-w-80 object-contain object-bottom sm:max-w-100 lg:max-w-120 xl:max-w-137.5 translate-y-0 lg:translate-y-0"
+              className="relative z-10 w-full max-w-80 origin-bottom scale-x-[0.95] object-contain object-bottom sm:max-w-100 lg:max-w-120 xl:max-w-137.5"
             />
           </div>
 

@@ -2,13 +2,11 @@ import logo from "../../assets/images/logo.webp";
 import pageBgArt from "../../assets/images/sigin/Pasted 26-11-2026 at 18.59.09.png";
 import rightBottomPlantation from "../../assets/images/sigin/Pasted 26-11-2026 at 18.58.56.png";
 import AuthIllustration from "./AuthIllustration";
-import AuthBackButton from "./AuthBackButton";
+import AuthCloseButton from "./AuthCloseButton";
 
 function AuthLayout({
-  mode = "signin",
-  compactLogo = false,
   footerNote = null,
-  onBack,
+  onClose,
   children,
 }) {
   return (
@@ -25,18 +23,18 @@ function AuthLayout({
 
       {/* Centered Two-Panel Auth Container (1143 x 683 Reference Proportions) */}
       <main className="relative z-10 grid w-full max-w-285.75 grid-cols-1 overflow-hidden rounded-[28px] bg-[#FBF4E8] shadow-[0_24px_60px_rgba(44,24,16,0.14)] lg:h-170.75 lg:grid-cols-[47.5%_52.5%]">
+        {onClose && (
+          <AuthCloseButton
+            onClick={onClose}
+            className="absolute top-5 right-5 z-30 sm:top-6 sm:right-6"
+          />
+        )}
+
         {/* Left Illustration Panel */}
-        <AuthIllustration mode={mode} />
+        <AuthIllustration />
 
         {/* Right Form / Verification Panel */}
         <div className="relative flex flex-col items-center justify-between overflow-hidden bg-[#FBF4E8] px-6 py-8 sm:px-12 sm:py-10 lg:px-14 lg:py-10">
-          {onBack && (
-            <AuthBackButton
-              onClick={onBack}
-              className="absolute top-6 left-6 z-20"
-            />
-          )}
-
           {/* Bottom Tea Plantation Line-Art */}
           <img
             src={rightBottomPlantation}
@@ -46,11 +44,7 @@ function AuthLayout({
           />
 
           {/* Top Logo */}
-          <div
-            className={`relative z-10 flex w-full justify-center ${
-              compactLogo ? "mt-1 mb-4" : "mt-4 mb-6 lg:mt-6"
-            }`}
-          >
+          <div className="relative z-10 mt-2 mb-4 flex w-full justify-center lg:mt-3 lg:mb-5">
             <img
               src={logo}
               alt="Thatha Tea"

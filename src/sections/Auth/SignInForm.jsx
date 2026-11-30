@@ -1,7 +1,10 @@
 import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { ROUTES } from "../../constant/routes";
 import GoogleSignIn from "./GoogleSignIn";
 
 function SignInForm({ initialValue = "", onRequestOtp }) {
+  const location = useLocation();
   const [identifier, setIdentifier] = useState(initialValue);
   const [error, setError] = useState("");
 
@@ -67,6 +70,18 @@ function SignInForm({ initialValue = "", onRequestOtp }) {
       </button>
 
       <GoogleSignIn />
+
+      <p className="mt-5 text-center font-mona text-xs text-deep-coffee/80">
+        Don&apos;t have an account?{" "}
+        <Link
+          to={ROUTES.SIGNUP}
+          replace
+          state={location.state}
+          className="font-semibold text-caramel transition-colors hover:underline"
+        >
+          Sign Up
+        </Link>
+      </p>
     </form>
   );
 }

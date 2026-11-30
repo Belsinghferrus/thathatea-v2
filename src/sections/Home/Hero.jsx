@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, useEffect } from "react";
-import { Coffee, Sparkles } from "lucide-react";
+import { Coffee, Heart, Leaf } from "lucide-react";
 import { gsap } from "gsap";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "../../constant/routes.js";
@@ -28,11 +28,50 @@ function StoryIcon() {
     );
 }
 
-// 3. Updated Stats to match the screenshot
+// 3. Custom Shield Icon matching the quality badge in design
+function QualityShieldIcon({ className = "h-5 w-5" }) {
+    return (
+        <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
+            <path
+                d="M12 3.2 5.2 6.1v5.3c0 4.4 2.9 8.3 6.8 9.4 3.9-1.1 6.8-5 6.8-9.4V6.1L12 3.2Z"
+                stroke="currentColor"
+                strokeWidth="1.65"
+                strokeLinejoin="round"
+            />
+            <path
+                d="M9.3 10.6h5.4M10 13.4h4"
+                stroke="currentColor"
+                strokeWidth="1.65"
+                strokeLinecap="round"
+            />
+        </svg>
+    );
+}
+
+// 4. Hero feature highlights
 const stats = [
-    { value: "33+", lines: ["Years of", "Tradition"] },
-    { value: "50+", lines: ["Outlets", "Across Cities"] },
-    { value: "1M+", lines: ["Cups Served", "Every Month"] },
+    {
+        id: "quality",
+        icon: QualityShieldIcon,
+        highlight: "100%",
+        lines: ["Quality", "Ingredients"],
+    },
+    {
+        id: "recipe",
+        icon: Leaf,
+        lines: ["Traditional", "Family", "Recipe"],
+    },
+    {
+        id: "outlets",
+        icon: Coffee,
+        highlight: "50+",
+        lines: ["Outlets", "& Growing"],
+    },
+    {
+        id: "passion",
+        icon: Heart,
+        lines: ["Made with", "Love &", "Passion"],
+    },
 ];
 
 function Hero() {
@@ -218,25 +257,44 @@ function Hero() {
                             </div>
 
                             {/* Stats Area */}
-                            <div className="hero-stats mt-12 grid grid-cols-3 gap-4 sm:gap-6 lg:mt-8 lg:max-w-125">
-                                {stats.map((stat, index) => (
-                                    <div
-                                        key={stat.value}
-                                        className={[
-                                            "flex flex-col items-center lg:items-start text-center lg:text-left",
-                                            index !== 0 ? "border-l border-deep-coffee/15 pl-4 sm:pl-6" : "",
-                                        ].join(" ")}
-                                    >
-                                        <span className="text-[1.6rem] font-thunder font-bold text-caramel sm:text-[2rem]">
-                                            {stat.value}
-                                        </span>
-                                        <div className="mt-1 font-mona text-[0.65rem] font-semibold uppercase tracking-wider text-deep-coffee sm:text-[0.75rem]">
-                                            {stat.lines.map((line) => (
-                                                <p key={line} className="leading-snug">{line}</p>
-                                            ))}
+                            <div className="hero-stats mt-10 pb-8 grid grid-cols-2 gap-x-6 gap-y-7 md:grid-cols-4 md:gap-0 lg:mt-10 lg:ml-6 lg:pb-12 lg:w-170 lg:max-w-none">
+                                {stats.map((item, index) => {
+                                    const Icon = item.icon;
+                                    return (
+                                        <div
+                                            key={item.id}
+                                            className={[
+                                                "flex flex-col items-start text-left",
+                                                index % 2 !== 0 ? "border-l border-[#D5C1A7] pl-5 md:pl-7" : "",
+                                                index === 2 ? "md:border-l md:border-[#D5C1A7] md:pl-7" : "",
+                                                index !== stats.length - 1 ? "md:pr-6" : "",
+                                            ]
+                                                .filter(Boolean)
+                                                .join(" ")}
+                                        >
+                                            <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#D8C5AC] bg-[#FAF5EB] text-deep-coffee">
+                                                <Icon className="h-5 w-5 stroke-[1.65]" aria-hidden="true" />
+                                            </div>
+                                            <div
+                                                className={[
+                                                    "mt-3.5 font-mona text-[0.78rem] font-bold uppercase leading-[1.45] tracking-[0.025em] text-deep-coffee sm:text-[0.84rem]",
+                                                    !item.highlight ? "pt-0.5" : "",
+                                                ]
+                                                    .filter(Boolean)
+                                                    .join(" ")}
+                                            >
+                                                {item.highlight && (
+                                                    <span className="mb-0.5 block text-[0.92rem] font-extrabold leading-tight text-caramel sm:text-[0.98rem]">
+                                                        {item.highlight}
+                                                    </span>
+                                                )}
+                                                {item.lines.map((line) => (
+                                                    <p key={line}>{line}</p>
+                                                ))}
+                                            </div>
                                         </div>
-                                    </div>
-                                ))}
+                                    );
+                                })}
                             </div>
 
                         </div>

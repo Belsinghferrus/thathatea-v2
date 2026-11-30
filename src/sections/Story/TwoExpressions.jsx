@@ -1,4 +1,6 @@
-import React from "react";
+import { ArrowRight } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { ROUTES } from "../../constant/routes.js";
 
 // --- REPLACE THESE IMPORTS WITH YOUR ACTUAL IMAGE PATHS ---
 import sectionBg from "../../assets/images/story/exp-bg.png"; 
@@ -12,6 +14,8 @@ import chaiMascot from "../../assets/images/story/right-mascot.png";
 import chaiDeco from "../../assets/images/story/teapot.png";
 
 function TwoExpressions() {
+  const navigate = useNavigate();
+
   return (
     <section className="relative w-full overflow-hidden py-20 lg:py-32">
       <div className="absolute inset-0 z-0">
@@ -57,6 +61,14 @@ function TwoExpressions() {
               <p className="max-w-70 font-mona text-sm leading-relaxed text-deep-coffee/80 sm:text-base">
                 Freshly baked goodness, familiar flavours, and the warmth in a neighbourhood bakery.
               </p>
+              <button
+                type="button"
+                onClick={() => navigate(ROUTES.MENU)}
+                className="group relative z-30 mt-6 inline-flex items-center gap-2.5 rounded-xl bg-caramel px-6 py-3 font-mona text-xs font-semibold uppercase tracking-widest text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-deep-coffee hover:shadow-lg sm:text-sm"
+              >
+                Visit Now
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </button>
             </div>
 
             {/* Bottom Absolute Images */}
@@ -88,6 +100,14 @@ function TwoExpressions() {
               <p className="max-w-70 font-mona text-sm leading-relaxed text-deep-coffee/80 sm:text-base">
                 A modern expression of India's chai culture, bringing people together over a simple cup of tea.
               </p>
+              <button
+                type="button"
+                onClick={() => navigate(ROUTES.MENU)}
+                className="group relative z-30 mt-6 inline-flex items-center gap-2.5 rounded-xl bg-caramel px-6 py-3 font-mona text-xs font-semibold uppercase tracking-widest text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-deep-coffee hover:shadow-lg sm:text-sm"
+              >
+                Visit Now
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </button>
             </div>
 
             {/* Bottom Absolute Images */}

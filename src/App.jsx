@@ -20,11 +20,21 @@ import Orders from "./pages/Shop/Orders.jsx";
 import OrderDetails from "./pages/Shop/OrderDetails.jsx";
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, search, hash } = useLocation();
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [pathname]);
+    if (pathname !== ROUTES.SIGNIN && pathname !== ROUTES.SIGNUP) {
+      try {
+        sessionStorage.setItem(
+          "thatha_auth_return_to",
+          `${pathname}${search}${hash}`
+        );
+      } catch {
+        // Ignore storage access errors
+      }
+    }
+  }, [pathname, search, hash]);
 
   return null;
 }
