@@ -11,6 +11,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import sidebarIllustration from "../../assets/images/menu/menu-sidebar.png";
+import sidebarBg from "../../assets/images/menu/menu-sidebar-bg.jpg";
 import menuBg from "../../assets/images/menu/menu-bg.jpg";
 import {
   getEffectivePrice,
@@ -169,16 +170,22 @@ function MenuSection({
         <div className="flex flex-col gap-7 lg:flex-row lg:items-stretch">
           {/* Desktop Left Sidebar (340px width, matches cards grid height) */}
           <aside className="hidden w-85 shrink-0 lg:flex">
-            <div className="flex h-full w-full flex-col justify-between rounded-[28px] bg-white p-5 shadow-[0_8px_28px_rgba(44,24,16,0.05)]">
-              <ul className="space-y-1">
+            <div className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[28px] bg-[#F5E5CE] p-5 shadow-[0_8px_28px_rgba(44,24,16,0.08)]">
+              <img
+                src={sidebarBg}
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-0 h-full w-full origin-top scale-[1.22] object-cover object-top"
+              />
+              <ul className="relative z-10 space-y-1">
                 <li>
                   <button
                     type="button"
                     onClick={() => handleCategoryChange("all")}
-                    className={`flex w-full cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2.5 text-left font-mona text-sm transition-colors ${
+                    className={`flex w-full cursor-pointer items-center gap-3 rounded-xl px-4 py-3 text-left font-mona text-sm transition-colors ${
                       effectiveCategory === "all"
-                        ? "bg-[#F4EFE8] font-semibold text-[#9C5D28]"
-                        : "font-medium text-deep-coffee hover:bg-[#F9F5F0]"
+                        ? "bg-white font-semibold text-deep-coffee shadow-sm"
+                        : "font-medium text-deep-coffee hover:bg-white/60"
                     }`}
                   >
                     <Coffee className="h-4 w-4 shrink-0 text-current" />
@@ -194,10 +201,10 @@ function MenuSection({
                       <button
                         type="button"
                         onClick={() => handleCategoryChange(idStr)}
-                        className={`flex w-full cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2.5 text-left font-mona text-sm transition-colors ${
+                        className={`flex w-full cursor-pointer items-center gap-3 rounded-xl px-4 py-3 text-left font-mona text-sm transition-colors ${
                           isSelected
-                            ? "bg-[#F4EFE8] font-semibold text-[#9C5D28]"
-                            : "font-medium text-deep-coffee hover:bg-[#F9F5F0]"
+                            ? "bg-white font-semibold text-deep-coffee shadow-sm"
+                            : "font-medium text-deep-coffee hover:bg-white/60"
                         }`}
                       >
                         <Icon className="h-4 w-4 shrink-0 text-current" />
@@ -209,13 +216,13 @@ function MenuSection({
               </ul>
 
               {/* Decorative Cake & Coffee Illustration */}
-              <div className="mt-4 flex flex-col items-center px-1 pb-2">
+              <div className="relative z-10 mt-2 flex flex-col items-center px-1 pb-4">
                 <img
                   src={sidebarIllustration}
                   alt="Pastry and cup of coffee illustration"
-                  className="h-auto w-full max-w-68.75 object-contain"
+                  className="h-auto w-full max-w-60 object-contain mix-blend-multiply"
                 />
-                <p className="mt-3 text-center font-allura text-[34px] leading-tight text-caramel">
+                <p className="mt-1 text-center font-allura text-[32px] leading-tight text-caramel drop-shadow-[0_1px_2px_rgba(255,248,236,0.9)]">
                   Every cup has
                   <br />a story
                 </p>

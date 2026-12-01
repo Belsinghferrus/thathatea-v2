@@ -1,12 +1,13 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { ROUTES } from "../../constant/routes";
+import { useLocation, useNavigate } from "react-router-dom";
 import AuthLayout from "../../sections/Auth/AuthLayout";
 import SignInForm from "../../sections/Auth/SignInForm";
 import OTPVerification from "../../sections/Auth/OTPVerification";
+import { getAuthReturnPath } from "../../sections/Auth/authNavigation";
 
 function SignIn() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [step, setStep] = useState("form"); // "form" | "otp"
   const [otpTarget, setOtpTarget] = useState({ type: "mobile", destination: "" });
   const [verifyError, setVerifyError] = useState("");
@@ -17,17 +18,8 @@ function SignIn() {
     setStep("otp");
   };
 
-  const handleBack = () => {
-    if (step === "otp") {
-      setVerifyError("");
-      setStep("form");
-      return;
-    }
-    if (window.history.state?.idx > 0) {
-      navigate(-1);
-    } else {
-      navigate(ROUTES.HOME);
-    }
+  const handleClose = () => {
+    navigate(getAuthReturnPath(location.state), { replace: true });
   };
 
   const handleVerifyOtp = () => {
@@ -38,7 +30,7 @@ function SignIn() {
   };
 
   return (
-    <AuthLayout mode="signin" onBack={handleBack}>
+    <AuthLayout onClose={handleClose}>
       {step === "form" ? (
         <SignInForm
           initialValue={otpTarget.destination}

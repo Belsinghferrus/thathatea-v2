@@ -2,7 +2,7 @@ import React from "react";
 
 // --- REPLACE THESE IMPORTS WITH YOUR ACTUAL IMAGE PATHS ---
 import heroBg from "../../assets/images/tech/Vintage-tea-bg.webp";
-import heroMascotAdmin from "../../assets/images/tech/thatha_tea_admin_mascot_transparent 1.png";
+import heroMascotAdmin from "../../assets/images/tech/tech-hero.png";
 
 function TechHero() {
   return (

@@ -26,7 +26,7 @@ function Navbar() {
     const [isMenuHovered, setIsMenuHovered] = useState(false);
     
     const location = useLocation();
-    const { cartTotals } = useShop();
+    const { cartTotals, openCartDrawer } = useShop();
     
     // Mock Auth State - Replace with your actual Auth Context
     const isLoggedIn = false; 
@@ -221,6 +221,12 @@ function Navbar() {
                         {/* Cart Icon */}
                         <NavLink 
                             to={ROUTES.CART} 
+                            onClick={(e) => {
+                                if (location.pathname === ROUTES.MENU) {
+                                    e.preventDefault();
+                                    openCartDrawer();
+                                }
+                            }}
                             className="relative text-deep-coffee transition-colors hover:text-caramel"
                         >
                             <ShoppingCart className="h-6 w-6" strokeWidth={1.8} />

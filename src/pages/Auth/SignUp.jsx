@@ -1,12 +1,13 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { ROUTES } from "../../constant/routes";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import AuthLayout from "../../sections/Auth/AuthLayout";
 import SignUpForm from "../../sections/Auth/SignUpForm";
 import OTPVerification from "../../sections/Auth/OTPVerification";
+import { getAuthReturnPath } from "../../sections/Auth/authNavigation";
 
 function SignUp() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [step, setStep] = useState("form"); // "form" | "otp"
   const [registrationData, setRegistrationData] = useState(null);
   const [verifyError, setVerifyError] = useState("");
@@ -17,17 +18,8 @@ function SignUp() {
     setStep("otp");
   };
 
-  const handleBack = () => {
-    if (step === "otp") {
-      setVerifyError("");
-      setStep("form");
-      return;
-    }
-    if (window.history.state?.idx > 0) {
-      navigate(-1);
-    } else {
-      navigate(ROUTES.HOME);
-    }
+  const handleClose = () => {
+    navigate(getAuthReturnPath(location.state), { replace: true });
   };
 
   const handleVerifyOtp = () => {
@@ -54,10 +46,8 @@ function SignUp() {
 
   return (
     <AuthLayout
-      mode="signup"
-      compactLogo={step === "form"}
       footerNote={termsFooter}
-      onBack={handleBack}
+      onClose={handleClose}
     >
       {step === "form" ? (
         <SignUpForm

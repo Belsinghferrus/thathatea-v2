@@ -23,11 +23,21 @@ import RefundPolicy from "./pages/Refund/Refund.jsx";
 import TermsConditions from "./pages/Terms/Terms.jsx";
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, search, hash } = useLocation();
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [pathname]);
+    if (pathname !== ROUTES.SIGNIN && pathname !== ROUTES.SIGNUP) {
+      try {
+        sessionStorage.setItem(
+          "thatha_auth_return_to",
+          `${pathname}${search}${hash}`
+        );
+      } catch {
+        // Ignore storage access errors
+      }
+    }
+  }, [pathname, search, hash]);
 
   return null;
 }

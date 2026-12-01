@@ -201,6 +201,7 @@ export function ShopProvider({ children }) {
       return INITIAL_ADDRESSES[0].id;
     }
   });
+  const [isCartDrawerOpen, setIsCartDrawerOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -261,6 +262,7 @@ export function ShopProvider({ children }) {
           quantity: Math.min(maxQty, addAmount),
           inStock: true,
           image: product.image,
+          unit: product.unit || "piece",
           min: minQty,
           max: maxQty,
         },
@@ -423,6 +425,9 @@ export function ShopProvider({ children }) {
         updateQuantity,
         removeFromCart,
         placeOrderFromCart,
+        isCartDrawerOpen,
+        openCartDrawer: () => setIsCartDrawerOpen(true),
+        closeCartDrawer: () => setIsCartDrawerOpen(false),
       }}
     >
       {children}

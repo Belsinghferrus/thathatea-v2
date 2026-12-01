@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { ROUTES } from "../../constant/routes";
 import { useShop } from "../../context/ShopContext";
 import ShopLayout from "../../sections/Shop/ShopLayout";
+import CheckoutStepper from "../../sections/Shop/CheckoutStepper";
 import CartItemCard from "../../sections/Shop/CartItemCard";
 import OrderSummaryCard from "../../sections/Shop/OrderSummaryCard";
 import EmptyCart from "../../sections/Shop/EmptyCart";
@@ -24,7 +25,17 @@ function Cart() {
       {cartItems.length === 0 ? (
         <EmptyCart />
       ) : (
-        <div className="w-full max-w-[1160px]">
+        <div className="mx-auto w-full max-w-290">
+          {/* Five-Step Progress Indicator (Step 1: Cart) */}
+          <CheckoutStepper
+            activeStep={1}
+            onStepClick={(stepId) => {
+              if (stepId === 2 || stepId === 3) {
+                navigate(ROUTES.CHECKOUT);
+              }
+            }}
+          />
+
           {/* Page Header */}
           <h1 className="font-mona text-[26px] font-bold leading-tight text-deep-coffee sm:text-[28px]">
             My Cart
