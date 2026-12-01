@@ -1,6 +1,5 @@
-import { ExternalLink } from "lucide-react";
-import { useNavigate } from "react-router-dom";
-import { ROUTES } from "../../constant/routes.js";
+import { useState } from "react";
+import { ExternalLink, X, Hammer } from "lucide-react";
 
 // --- REPLACE THESE IMPORTS WITH YOUR ACTUAL IMAGE PATHS ---
 import sectionBg from "../../assets/images/story/exp-bg.png"; 
@@ -14,7 +13,20 @@ import chaiMascot from "../../assets/images/story/right-mascot.png";
 import chaiDeco from "../../assets/images/story/teapot.png";
 
 function TwoExpressions() {
-  const navigate = useNavigate();
+  // State to manage the modal: null = closed, object = open
+  const [activeBrand, setActiveBrand] = useState(null);
+
+  const handleOpenModal = (brandData) => {
+    setActiveBrand(brandData);
+    // Optional: Prevent background scrolling when modal is open
+    document.body.style.overflow = "hidden";
+  };
+
+  const handleCloseModal = () => {
+    setActiveBrand(null);
+    // Restore background scrolling
+    document.body.style.overflow = "unset";
+  };
 
   return (
     <section className="relative w-full overflow-hidden py-20 lg:py-32">
@@ -24,7 +36,6 @@ function TwoExpressions() {
           alt="" 
           className="h-full w-full object-cover object-center" 
         />
-        {/* The requested color overlay */}
         <div className="absolute inset-0 bg-warm-cream/10" />
       </div>
 
@@ -51,7 +62,6 @@ function TwoExpressions() {
               LEFT CARD: BAKERY
           ========================================= */}
           <div className="relative flex min-h-100 flex-col overflow-hidden rounded-2xl bg-[#FCF7F0]">
-            {/* Top Text Area */}
             <div className="relative z-20 p-8 sm:p-12">
               <img 
                 src={bakeryLogo} 
@@ -63,8 +73,13 @@ function TwoExpressions() {
               </p>
               <button
                 type="button"
-                onClick={() => navigate(ROUTES.MENU)}
-                className="group relative z-30 mt-6 inline-flex items-center gap-2.5 rounded-xl bg-caramel px-6 py-3 font-mona text-xs font-semibold uppercase tracking-widest text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-deep-coffee hover:shadow-lg sm:text-sm"
+                onClick={() => handleOpenModal({
+                  name: "Thatha Bread & Bakery",
+                  logo: bakeryLogo,
+                  mascot: bakeryMascot,
+                  color: "bg-[#A76024]"
+                })}
+                className="group cursor-pointer relative z-30 mt-6 inline-flex items-center gap-2.5 rounded-xl bg-caramel px-6 py-3 font-mona text-xs font-semibold uppercase tracking-widest text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-deep-coffee hover:shadow-lg sm:text-sm"
               >
                 Visit Us
                 <ExternalLink className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -72,13 +87,11 @@ function TwoExpressions() {
             </div>
 
             {/* Bottom Absolute Images */}
-            {/* Left Deco */}
             <img 
               src={bakeryDeco} 
               alt="" 
               className="absolute -bottom-10 -left-15 z-10 w-40 object-contain object-bottom-left opacity-80 sm:w-56" 
             />
-            {/* Right Mascot */}
             <img 
               src={bakeryMascot} 
               alt="Bakery Mascot" 
@@ -90,7 +103,6 @@ function TwoExpressions() {
               RIGHT CARD: CHAI
           ========================================= */}
           <div className="relative flex min-h-100 flex-col overflow-hidden rounded-2xl bg-[#FCF7F0] ">
-            {/* Top Text Area */}
             <div className="relative z-20 p-8 sm:p-12">
               <img 
                 src={chaiLogo} 
@@ -102,8 +114,13 @@ function TwoExpressions() {
               </p>
               <button
                 type="button"
-                onClick={() => navigate(ROUTES.MENU)}
-                className="group relative z-30 mt-6 inline-flex items-center gap-2.5 rounded-xl bg-caramel px-6 py-3 font-mona text-xs font-semibold uppercase tracking-widest text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-deep-coffee hover:shadow-lg sm:text-sm"
+                onClick={() => handleOpenModal({
+                  name: "Thatha Chai",
+                  logo: chaiLogo,
+                  mascot: chaiMascot,
+                  color: "bg-[#2C1810]"
+                })}
+                className="group relative cursor-pointer z-30 mt-6 inline-flex items-center gap-2.5 rounded-xl bg-caramel px-6 py-3 font-mona text-xs font-semibold uppercase tracking-widest text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-deep-coffee hover:shadow-lg sm:text-sm"
               >
                 Visit Us
                 <ExternalLink className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -111,13 +128,11 @@ function TwoExpressions() {
             </div>
 
             {/* Bottom Absolute Images */}
-            {/* Left Deco */}
             <img 
               src={chaiDeco} 
               alt="" 
               className="absolute -bottom-10 -left-10 z-10 w-36 object-contain object-bottom-left opacity-80 sm:w-48" 
             />
-            {/* Right Mascot */}
             <img 
               src={chaiMascot} 
               alt="Chai Mascot" 
@@ -127,6 +142,76 @@ function TwoExpressions() {
 
         </div>
       </div>
+
+      {/* =========================================
+          MODAL / POPUP
+      ========================================= */}
+      {activeBrand && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+          {/* Backdrop */}
+          <div 
+            className="absolute inset-0 bg-[#2C1810]/60 backdrop-blur-sm transition-opacity" 
+            onClick={handleCloseModal}
+          />
+
+          {/* Modal Content */}
+          <div className="relative z-10 w-full max-w-md overflow-hidden rounded-3xl bg-[#FCF7F0] shadow-2xl animate-in fade-in zoom-in duration-300">
+            
+            {/* Close Button */}
+            <button 
+              onClick={handleCloseModal}
+              className="absolute right-4 top-4 z-20 rounded-full bg-white/50 p-2 text-deep-coffee backdrop-blur-md transition-colors hover:bg-[#A76024] hover:text-white"
+            >
+              <X className="h-5 w-5" />
+            </button>
+
+            {/* Top Section with Gradient & Mascot */}
+            <div className={`relative flex h-48 items-center justify-center ${activeBrand.color}`}>
+              {/* Background Pattern */}
+              <div className="absolute inset-0 opacity-10" style={{
+                backgroundImage: "radial-gradient(circle at 2px 2px, white 1px, transparent 0)",
+                backgroundSize: "24px 24px"
+              }} />
+              
+              <img 
+                src={activeBrand.mascot} 
+                alt="Mascot" 
+                className="absolute -bottom-6 h-40 object-contain drop-shadow-2xl" 
+              />
+            </div>
+
+            {/* Bottom Content Section */}
+            <div className="relative z-10 flex flex-col items-center px-8 pb-8 pt-6 text-center">
+              <img 
+                src={activeBrand.logo} 
+                alt={activeBrand.name} 
+                className="mb-4 h-12 object-contain" 
+              />
+              
+              <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#A76024]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#A76024]">
+                <Hammer className="h-3 w-3" />
+                Coming Soon
+              </div>
+              
+              <h3 className="mt-2 font-thunder text-3xl uppercase tracking-wide text-[#2C1810]">
+                We're Baking Something New!
+              </h3>
+              
+              <p className="mt-3 font-mona text-sm leading-relaxed text-[#2C1810]/70">
+                Our dedicated website for <strong>{activeBrand.name}</strong> is currently under construction. We can't wait to share our full menu and online ordering experience with you very soon.
+              </p>
+
+              <button
+                onClick={handleCloseModal}
+                className="mt-6 w-full cursor-pointer rounded-xl bg-[#2C1810] py-3.5 font-mona text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#A76024]"
+              >
+                Got It
+              </button>
+            </div>
+
+          </div>
+        </div>
+      )}
     </section>
   );
 }
